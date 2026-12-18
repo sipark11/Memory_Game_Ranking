@@ -47,7 +47,7 @@
     }
 
     /* ==========================================================================
-       2. Reset & Base Styles (파스텔 네온 메모리 게임 배경 적용)
+       2. Reset & Base Styles (파스텔 네온 메모리 게임 배경)
        ========================================================================== */
     * {
       box-sizing: border-box;
@@ -70,7 +70,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* 숫자 입력칸 기본 스핀 버튼 제거 (Tab 이동 및 입력 편의성 향상) */
+    /* 숫자 입력칸 스핀 버튼 제거 (Tab 이동 및 입력 편의성) */
     input[type="number"]::-webkit-outer-spin-button,
     input[type="number"]::-webkit-inner-spin-button {
       -webkit-appearance: none;
@@ -82,7 +82,7 @@
     }
 
     /* ==========================================================================
-       3. App Layout & Sidebar
+       3. App Shell & Sidebar
        ========================================================================== */
     .app-shell {
       display: grid;
@@ -148,7 +148,6 @@
       margin-top: 2px;
     }
 
-    /* Segmented Controls (전광판/관리자, 자동 흐름/수동 스크롤) */
     .segmented-switch {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -236,7 +235,7 @@
     .side-stats {
       background: rgba(9, 12, 19, 0.75);
       border: 1px solid var(--border-subtle);
-      border-radius: 11px;
+      border-radius: var(--radius-md);
       padding: 12px;
       display: flex;
       flex-direction: column;
@@ -259,6 +258,44 @@
 
     .side-stat-row strong.gold-val {
       color: var(--gold);
+    }
+
+    /* 전광판 1·2·3등 최종 상품 안내 카드 */
+    .top-prize-card {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 11px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.16), rgba(56, 189, 248, 0.12));
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    }
+
+    .top-prize-icon {
+      font-size: 1.05rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .top-prize-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+      min-width: 0;
+    }
+
+    .top-prize-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .top-prize-value {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: -0.01em;
     }
 
     .side-notice {
@@ -394,26 +431,22 @@
       align-items: end;
     }
 
-    .form-notice {
-      margin-top: 9px;
+    .notice-text {
       font-size: 0.74rem;
       color: var(--text-secondary);
       line-height: 1.45;
     }
 
-    .form-notice .warn-highlight {
-      color: #fda4af;
-      font-weight: 600;
+    .form-notice {
+      margin-top: 9px;
     }
 
     .modal-notice {
       font-size: 0.73rem;
-      color: var(--text-secondary);
-      line-height: 1.45;
       margin-top: -4px;
     }
 
-    .modal-notice .warn-highlight {
+    .warn-highlight {
       color: #fda4af;
       font-weight: 600;
     }
@@ -430,7 +463,7 @@
       color: var(--text-secondary);
     }
 
-    .field label .opt-tag {
+    .opt-tag {
       font-weight: 500;
       color: var(--text-muted);
       font-size: 0.7rem;
@@ -735,7 +768,7 @@
     }
 
     /* ==========================================================================
-       7. Modals & Toast
+       7. Modals & Notifications (Toasts)
        ========================================================================== */
     .modal-backdrop {
       position: fixed;
@@ -795,10 +828,89 @@
       gap: 10px;
     }
 
+    /* 기록 구간별 상품 설정 모달 */
+    .modal.modal-wide {
+      max-width: 520px;
+    }
+
+    .tier-card {
+      background: rgba(9, 12, 24, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .tier-card.tier-gold { border-color: rgba(250, 204, 21, 0.4); }
+    .tier-card.tier-silver { border-color: rgba(241, 245, 249, 0.34); }
+    .tier-card.tier-bronze { border-color: rgba(251, 146, 60, 0.38); }
+
+    .tier-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tier-badge {
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .tier-gold .tier-badge { color: var(--gold); }
+    .tier-silver .tier-badge { color: var(--silver); }
+    .tier-bronze .tier-badge { color: var(--bronze); }
+
+    .tier-rule-hint {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .tier-inputs-row {
+      display: grid;
+      grid-template-columns: 132px 1fr;
+      gap: 10px;
+      align-items: end;
+    }
+
+    .tier-inputs-row.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .tier-time-box {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .tier-time-box input {
+      text-align: center;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      padding: 8px 4px;
+    }
+
     .modal-footer {
       display: flex;
       justify-content: flex-end;
       gap: 8px;
+    }
+
+    .code-hint {
+      background: #080b12;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.75rem;
+      color: #93c5fd;
+      font-family: monospace;
+      overflow-x: auto;
     }
 
     /* 좌측 하단 등록 순위 미니 알림 토스트 */
@@ -810,11 +922,11 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      min-width: 260px;
-      max-width: min(360px, calc(100vw - 40px));
+      min-width: 280px;
+      max-width: min(400px, calc(100vw - 40px));
       padding: 12px 15px;
       border-radius: 14px;
-      background: rgba(15, 19, 44, 0.94);
+      background: rgba(15, 19, 44, 0.95);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border-accent);
@@ -836,18 +948,13 @@
       box-shadow: 0 16px 38px rgba(250, 204, 21, 0.22);
     }
 
-    .rank-toast.top-2 {
-      border-color: var(--silver-border);
-    }
-
-    .rank-toast.top-3 {
-      border-color: var(--bronze-border);
-    }
+    .rank-toast.top-2 { border-color: var(--silver-border); }
+    .rank-toast.top-3 { border-color: var(--bronze-border); }
 
     .rank-toast-badge {
-      min-width: 58px;
+      min-width: 62px;
       height: 48px;
-      padding: 0 10px;
+      padding: 0 11px;
       border-radius: 12px;
       display: flex;
       flex-direction: column;
@@ -891,36 +998,7 @@
       font-weight: 700;
       opacity: 0.9;
       margin-top: 2px;
-    }
-
-    .rank-toast.top-1 .rank-toast-badge {
-      background: var(--gold-bg);
-      border-color: var(--gold-border);
-      color: var(--gold);
-    }
-
-    .rank-toast.top-2 .rank-toast-badge {
-      background: var(--silver-bg);
-      border-color: var(--silver-border);
-      color: var(--silver);
-    }
-
-    .rank-toast.top-3 .rank-toast-badge {
-      background: var(--bronze-bg);
-      border-color: var(--bronze-border);
-      color: var(--bronze);
-    }
-
-    .rank-toast-num {
-      font-size: 1.12rem;
-      font-weight: 900;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .rank-toast-label {
-      font-size: 0.62rem;
-      font-weight: 700;
-      opacity: 0.9;
+      white-space: nowrap;
     }
 
     .rank-toast-body {
@@ -937,7 +1015,9 @@
       color: var(--accent);
     }
 
-    .rank-toast.top-1 .rank-toast-title { color: var(--gold); }
+    .rank-toast.top-1 .rank-toast-title {
+      color: var(--gold);
+    }
 
     .rank-toast-player {
       font-size: 0.9rem;
@@ -959,6 +1039,36 @@
       color: var(--text-primary);
     }
 
+    .rank-toast-reward {
+      margin-top: 4px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(125, 211, 252, 0.3);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #e0f2fe;
+      line-height: 1.35;
+    }
+
+    .rank-toast-reward.tier-gold {
+      background: rgba(250, 204, 21, 0.15);
+      border-color: rgba(250, 204, 21, 0.42);
+      color: #fef08a;
+    }
+
+    .rank-toast-reward.tier-silver {
+      background: rgba(241, 245, 249, 0.13);
+      border-color: rgba(241, 245, 249, 0.35);
+      color: #f8fafc;
+    }
+
+    .rank-toast-reward.tier-bronze {
+      background: rgba(251, 146, 60, 0.15);
+      border-color: rgba(251, 146, 60, 0.4);
+      color: #fed7aa;
+    }
+
     .rank-toast-close {
       border: none;
       background: transparent;
@@ -976,17 +1086,7 @@
       background: rgba(255, 255, 255, 0.08);
     }
 
-    .code-hint {
-      background: #080b12;
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      font-size: 0.75rem;
-      color: #93c5fd;
-      font-family: monospace;
-      overflow-x: auto;
-    }
-
+    /* 우측 하단 일반 상태 토스트 */
     .toast {
       position: fixed;
       bottom: 20px;
@@ -995,14 +1095,14 @@
       border: 1px solid var(--border-accent);
       color: var(--text-primary);
       padding: 11px 16px;
-      border-radius: 11px;
+      border-radius: var(--radius-md);
       font-size: 0.84rem;
       font-weight: 600;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
       transform: translateY(130%);
       opacity: 0;
       transition: all 0.25s ease;
-      z-index: 200;
+      z-index: 220;
     }
 
     .toast.show {
@@ -1011,7 +1111,7 @@
     }
 
     /* ==========================================================================
-       8. Responsive Breakpoints (PC · 태블릿 · 모바일 스크롤 완벽 대응)
+       8. Responsive Breakpoints (PC · 태블릿 · 모바일)
        ========================================================================== */
     @media (max-width: 1100px) {
       .form-grid {
@@ -1026,7 +1126,6 @@
     }
 
     @media (max-width: 820px) {
-      /* 전광판 모드: 상단 1~3위 고정 + 하단 흐름/수동 스크롤 */
       .app-shell {
         display: flex;
         flex-direction: column;
@@ -1035,7 +1134,7 @@
         overflow: hidden;
       }
 
-      /* 관리자 모드(body.is-admin-mode): 모바일 전체 화면 자연 스크롤 허용 */
+      /* 모바일 관리자 모드: 전체 화면 자연 세로 스크롤 허용 */
       body.is-admin-mode {
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
@@ -1093,6 +1192,25 @@
         min-width: 145px;
       }
 
+      .top-prize-card {
+        padding: 6px 10px;
+        gap: 7px;
+      }
+
+      .top-prize-text {
+        flex-direction: row;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .top-prize-label {
+        font-size: 0.7rem;
+      }
+
+      .top-prize-value {
+        font-size: 0.76rem;
+      }
+
       .main-stage {
         flex: 1;
         min-height: 0;
@@ -1129,6 +1247,13 @@
         padding-top: 6px;
         border-top: 1px dashed rgba(255, 255, 255, 0.06);
       }
+      .rank-toast {
+        left: 12px;
+        right: 12px;
+        bottom: 14px;
+        min-width: 0;
+        max-width: none;
+      }
     }
   </style>
 </head>
@@ -1151,7 +1276,7 @@
           <button type="button" class="seg-btn" id="adminModeBtn">관리자</button>
         </div>
 
-        <!-- 전광판 스크롤 방식 선택 (자동 흐름 / 수동 스크롤) -->
+        <!-- 전광판 스크롤 방식 선택 -->
         <div class="side-group" id="scrollModeGroup">
           <div class="side-label">순위 스크롤 방식</div>
           <div class="segmented-switch" role="group" aria-label="순위 스크롤 방식 선택">
@@ -1181,9 +1306,18 @@
           </div>
         </div>
 
+        <!-- 1·2·3등 최종 상품 안내 -->
+        <div class="top-prize-card" aria-label="1, 2, 3등 상품 안내">
+          <span class="top-prize-icon" aria-hidden="true">🔋</span>
+          <div class="top-prize-text">
+            <span class="top-prize-label">1 · 2 · 3등 상품</span>
+            <strong class="top-prize-value">보조배터리</strong>
+          </div>
+        </div>
+
         <p class="side-notice">
           ※ 학번과 이름을 정확하게 기재해야 상품을 받을 수 있습니다.
-          <span class="warn-sub">※ 익명 참여 시 상품을 받을 수 없습니다.</span>
+          <span class="warn-sub">※ 익명 참여 시 상품은 받을 수 없습니다.</span>
         </p>
       </div>
 
@@ -1197,11 +1331,13 @@
 
     <!-- 우측 메인 랭킹 보드 -->
     <main class="main-stage">
-      <!-- 관리자 입력 패널 -->
+      <!-- 관리자 기록 입력 패널 -->
       <section class="admin-panel" id="adminPanel" aria-label="기록 입력 및 관리 패널">
         <div class="panel-header">
           <span class="panel-title">⚡ 개인 기록 등록</span>
           <div class="panel-actions">
+            <button type="button" class="btn btn-ghost" id="tierConfigBtn">🎁 구간·상품 설정</button>
+            <button type="button" class="btn btn-ghost" id="exportCsvBtn">📥 CSV 다운로드</button>
             <button type="button" class="btn btn-ghost" id="sortOrderBtn">기준: 최단 시간순 ↑</button>
             <button type="button" class="btn btn-ghost" id="changePinBtn">Password 변경</button>
             <button type="button" class="btn btn-danger-ghost" id="clearAllBtn">전체 초기화</button>
@@ -1237,7 +1373,8 @@
 
           <button type="submit" id="recordSubmitBtn" class="btn btn-primary submit-btn">+ 기록 등록</button>
         </form>
-        <p class="form-notice">
+
+        <p class="notice-text form-notice">
           ※ 학번과 이름을 정확하게 기재해야 상품을 받을 수 있습니다. · <span class="warn-highlight">익명 참여 시 상품은 받을 수 없습니다.</span>
         </p>
       </section>
@@ -1289,7 +1426,7 @@
           </div>
         </div>
 
-        <p class="modal-notice">※ <span class="warn-highlight">익명 참여 시 상품은 받을 수 없습니다.</span></p>
+        <p class="notice-text modal-notice">※ <span class="warn-highlight">익명 참여 시 상품은 받을 수 없습니다.</span></p>
 
         <div class="field">
           <label for="editMin">시간 기록 (분 : 초 . 밀리초)</label>
@@ -1370,6 +1507,80 @@
     </div>
   </div>
 
+  <!-- 기록 구간별 상품 설정 모달 (3구간제: 골드 / 실버 / 브론즈) -->
+  <div class="modal-backdrop" id="tierModal">
+    <div class="modal modal-wide">
+      <h3>🎁 기록 구간별 상품 설정</h3>
+      <p class="desc">
+        시간 기록에 따라 참가자를 3개 구간으로 나누고, 각 구간의 상품을 설정합니다. 저장된 기준은 클라우드에도 동기화됩니다.
+      </p>
+      <form id="tierForm" class="modal-stack">
+        <!-- 골드 구간 -->
+        <div class="tier-card tier-gold">
+          <div class="tier-card-head">
+            <span class="tier-badge">🥇 골드 구간</span>
+            <span class="tier-rule-hint">설정 시간 이하 달성 시</span>
+          </div>
+          <div class="tier-inputs-row">
+            <div class="field">
+              <label for="goldMin">기준 시간 (분 : 초)</label>
+              <div class="tier-time-box">
+                <input type="number" id="goldMin" class="input time-part" data-prev="goldPrize" data-next="goldSec" min="0" max="999" placeholder="00" aria-label="골드 구간 분" />
+                <span class="time-sep">:</span>
+                <input type="number" id="goldSec" class="input time-part" data-prev="goldMin" data-next="goldPrize" min="0" max="59" required placeholder="45" aria-label="골드 구간 초" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="goldPrize">골드 구간 상품</label>
+              <input type="text" id="goldPrize" class="input" placeholder="예: 고급 간식 세트" maxlength="40" required />
+            </div>
+          </div>
+        </div>
+
+        <!-- 실버 구간 -->
+        <div class="tier-card tier-silver">
+          <div class="tier-card-head">
+            <span class="tier-badge">🥈 실버 구간</span>
+            <span class="tier-rule-hint">골드 기준 초과 ~ 설정 시간 이하</span>
+          </div>
+          <div class="tier-inputs-row">
+            <div class="field">
+              <label for="silverMin">기준 시간 (분 : 초)</label>
+              <div class="tier-time-box">
+                <input type="number" id="silverMin" class="input time-part" data-prev="goldPrize" data-next="silverSec" min="0" max="999" placeholder="01" aria-label="실버 구간 분" />
+                <span class="time-sep">:</span>
+                <input type="number" id="silverSec" class="input time-part" data-prev="silverMin" data-next="silverPrize" min="0" max="59" required placeholder="05" aria-label="실버 구간 초" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="silverPrize">실버 구간 상품</label>
+              <input type="text" id="silverPrize" class="input" placeholder="예: 음료수" maxlength="40" required />
+            </div>
+          </div>
+        </div>
+
+        <!-- 브론즈 구간 -->
+        <div class="tier-card tier-bronze">
+          <div class="tier-card-head">
+            <span class="tier-badge">🥉 브론즈 구간</span>
+            <span class="tier-rule-hint">실버 기준 초과 (참가 전원)</span>
+          </div>
+          <div class="tier-inputs-row single-col">
+            <div class="field">
+              <label for="bronzePrize">브론즈 구간 상품</label>
+              <input type="text" id="bronzePrize" class="input" placeholder="예: 미니 간식" maxlength="40" required />
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="tierModal">취소</button>
+          <button type="submit" class="btn btn-primary">기준·상품 저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- 좌측 하단 기록 등록 및 현재 순위 미니 알림 -->
   <div class="rank-toast" id="rankToast" role="status" aria-live="polite">
     <div class="rank-toast-badge">
@@ -1380,12 +1591,14 @@
       <div class="rank-toast-title" id="rankToastTitle">🎉 기록 등록 완료</div>
       <div class="rank-toast-player" id="rankToastPlayer">메모리 왕</div>
       <div class="rank-toast-sub">
-        <strong id="rankToastTime">00:42.350</strong> · <span id="rankToastTotal">전체 1명 중 1위</span>
+        <strong id="rankToastTime">00:42.350</strong> · <span id="rankToastTotal">1명 중 1등(상위 100%)</span>
       </div>
+      <div class="rank-toast-reward" id="rankToastReward">🎁 골드 구간 상품: 고급 간식 세트</div>
     </div>
     <button type="button" class="rank-toast-close" id="rankToastCloseBtn" aria-label="알림 닫기">✕</button>
   </div>
 
+  <!-- 우측 하단 일반 알림 토스트 -->
   <div class="toast" id="toast"></div>
 
   <script>
@@ -1401,23 +1614,39 @@
       RECORDS: "memory_game_ranking_records_v4",
       PIN: "memory_game_ranking_admin_pin_v3",
       CLOUD: "apex_ranking_cloud_config_v1",
-      SORT: "apex_ranking_sort_asc_v1"
+      SORT: "apex_ranking_sort_asc_v1",
+      TIERS: "memory_game_ranking_tiers_v1"
+    };
+
+    const DEFAULT_REWARD_TIERS = {
+      gold: { label: "골드 구간", maxMs: 45_000, prize: "고급 간식 세트" },
+      silver: { label: "실버 구간", maxMs: 65_000, prize: "음료수" },
+      bronze: { label: "브론즈 구간", maxMs: null, prize: "미니 간식" }
     };
 
     const TICKER_SPEED_PX_PER_SEC = 34;
+    const RECENT_HIGHLIGHT_MS = 60_000;
 
     /* ==========================================================================
-       2. Application State & DOM Cache
+       2. State & DOM Helpers
        ========================================================================== */
+    const $ = (id) => document.getElementById(id);
+
     const state = {
       records: [],
+      rewardTiers: normalizeRewardTiers(safeJsonParse(localStorage.getItem(STORAGE_KEYS.TIERS))),
       adminPin: localStorage.getItem(STORAGE_KEYS.PIN) || "1234",
       isAdminMode: false,
       pinActionMode: "verify", // "verify" | "change"
       sortAscending: localStorage.getItem(STORAGE_KEYS.SORT) !== "false",
       dbRef: null,
       pinRef: null,
+      tiersRef: null,
       pendingConfirmAction: null,
+      timers: {
+        toast: null,
+        rankToast: null
+      },
       ticker: {
         frameId: null,
         lastTime: null,
@@ -1428,40 +1657,50 @@
     };
 
     const dom = {
-      boardCard: document.getElementById("boardCard"),
-      boardHeader: document.getElementById("boardHeader"),
-      pinnedTopList: document.getElementById("pinnedTopList"),
-      scrollViewport: document.getElementById("scrollViewport"),
-      scrollTrack: document.getElementById("scrollTrack"),
-      rankListPrimary: document.getElementById("rankListPrimary"),
-      rankListClone: document.getElementById("rankListClone"),
-      adminPanel: document.getElementById("adminPanel"),
-      viewerModeBtn: document.getElementById("viewerModeBtn"),
-      adminModeBtn: document.getElementById("adminModeBtn"),
-      scrollModeGroup: document.getElementById("scrollModeGroup"),
-      autoScrollModeBtn: document.getElementById("autoScrollModeBtn"),
-      manualScrollModeBtn: document.getElementById("manualScrollModeBtn"),
-      searchInput: document.getElementById("searchInput"),
-      totalCount: document.getElementById("totalCount"),
-      topRecord: document.getElementById("topRecord"),
-      syncStatusBtn: document.getElementById("syncStatusBtn"),
-      syncStatusText: document.getElementById("syncStatusText"),
-      sortOrderBtn: document.getElementById("sortOrderBtn"),
-      toast: document.getElementById("toast")
+      boardCard: $("boardCard"),
+      boardHeader: $("boardHeader"),
+      pinnedTopList: $("pinnedTopList"),
+      scrollViewport: $("scrollViewport"),
+      scrollTrack: $("scrollTrack"),
+      rankListPrimary: $("rankListPrimary"),
+      rankListClone: $("rankListClone"),
+      adminPanel: $("adminPanel"),
+      viewerModeBtn: $("viewerModeBtn"),
+      adminModeBtn: $("adminModeBtn"),
+      scrollModeGroup: $("scrollModeGroup"),
+      autoScrollModeBtn: $("autoScrollModeBtn"),
+      manualScrollModeBtn: $("manualScrollModeBtn"),
+      searchInput: $("searchInput"),
+      totalCount: $("totalCount"),
+      topRecord: $("topRecord"),
+      syncStatusBtn: $("syncStatusBtn"),
+      syncStatusText: $("syncStatusText"),
+      sortOrderBtn: $("sortOrderBtn"),
+      rankToast: $("rankToast"),
+      toast: $("toast")
     };
 
     /* ==========================================================================
-       3. Utility & Formatting Helpers
+       3. Utility & Formatting Functions
        ========================================================================== */
+    function safeJsonParse(raw, fallback = null) {
+      if (!raw) return fallback;
+      try {
+        return JSON.parse(raw);
+      } catch {
+        return fallback;
+      }
+    }
+
     function sanitizeFirebaseUrl(url) {
       if (!url) return "";
       return url.trim().replace(/^(https?:\/\/)+/i, "https://").replace(/\/+$/, "");
     }
 
     function parseTimeInputs(minId, secId, msId) {
-      const mins = Math.max(0, parseInt(document.getElementById(minId).value || "0", 10));
-      const secs = Math.max(0, parseInt(document.getElementById(secId).value || "0", 10));
-      const msRaw = (document.getElementById(msId).value || "0").trim();
+      const mins = Math.max(0, parseInt($(minId).value || "0", 10));
+      const secs = Math.max(0, parseInt($(secId).value || "0", 10));
+      const msRaw = ($(msId).value || "0").trim();
       const ms = msRaw.length === 2
         ? parseInt(msRaw, 10) * 10
         : Math.min(999, Math.max(0, parseInt(msRaw || "0", 10)));
@@ -1476,6 +1715,100 @@
       const ms = safeMs % 1000;
 
       return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}.${String(ms).padStart(3, "0")}`;
+    }
+
+    function normalizeRewardTiers(raw) {
+      const src = raw && typeof raw === "object" ? raw : {};
+      const goldMax = Number(src.gold?.maxMs);
+      const silverMax = Number(src.silver?.maxMs);
+      const safeGoldMax = Number.isFinite(goldMax) && goldMax > 0 ? goldMax : DEFAULT_REWARD_TIERS.gold.maxMs;
+      const safeSilverMax = Number.isFinite(silverMax) && silverMax > safeGoldMax
+        ? silverMax
+        : Math.max(DEFAULT_REWARD_TIERS.silver.maxMs, safeGoldMax + 10_000);
+
+      return {
+        gold: {
+          label: DEFAULT_REWARD_TIERS.gold.label,
+          maxMs: safeGoldMax,
+          prize: typeof src.gold?.prize === "string" && src.gold.prize.trim()
+            ? src.gold.prize.trim()
+            : DEFAULT_REWARD_TIERS.gold.prize
+        },
+        silver: {
+          label: DEFAULT_REWARD_TIERS.silver.label,
+          maxMs: safeSilverMax,
+          prize: typeof src.silver?.prize === "string" && src.silver.prize.trim()
+            ? src.silver.prize.trim()
+            : DEFAULT_REWARD_TIERS.silver.prize
+        },
+        bronze: {
+          label: DEFAULT_REWARD_TIERS.bronze.label,
+          maxMs: null,
+          prize: typeof src.bronze?.prize === "string" && src.bronze.prize.trim()
+            ? src.bronze.prize.trim()
+            : DEFAULT_REWARD_TIERS.bronze.prize
+        }
+      };
+    }
+
+    function evaluateRewardTier(totalMs) {
+      const ms = Math.max(0, Number(totalMs) || 0);
+      const { gold, silver, bronze } = state.rewardTiers;
+
+      if (ms <= gold.maxMs) return { key: "gold", ...gold };
+      if (ms <= silver.maxMs) return { key: "silver", ...silver };
+      return { key: "bronze", ...bronze };
+    }
+
+    function escapeCsvCell(value) {
+      const str = String(value ?? "");
+      return `"${str.replace(/"/g, '""')}"`;
+    }
+
+    function exportRecordsToCsv() {
+      const sorted = getSortedRecords();
+      if (sorted.length === 0) {
+        return showToast("다운로드할 기록이 없습니다.");
+      }
+
+      const header = ["순위", "닉네임", "학번", "이름", "기록", "기록(ms)", "기록구간", "구간상품", "등록일시"];
+      const rows = sorted.map((item, idx) => {
+        const rank = idx + 1;
+        const tier = evaluateRewardTier(item.totalMs);
+        const dateText = item.updatedAt
+          ? new Date(item.updatedAt).toLocaleString("ko-KR", { hour12: false })
+          : "";
+
+        return [
+          rank,
+          item.nickname,
+          item.studentId,
+          item.realName,
+          formatTime(item.totalMs),
+          item.totalMs,
+          tier.label,
+          tier.prize,
+          dateText
+        ].map(escapeCsvCell).join(",");
+      });
+
+      const csvContent = "\uFEFF" + [header.map(escapeCsvCell).join(","), ...rows].join("\r\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, "0");
+      const stamp = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}`;
+
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `memory_game_ranking_${stamp}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+      showToast(`📥 총 ${sorted.length}명의 CSV 명단을 다운로드했습니다.`);
     }
 
     function normalizeRecord(item) {
@@ -1493,6 +1826,21 @@
         realName,
         subInfo
       };
+    }
+
+    function getSortedRecords(extraRecord = null) {
+      const list = state.records
+        .filter((item) => item && item.entryType !== "team")
+        .map(normalizeRecord);
+
+      if (extraRecord && !list.some((r) => r.id === String(extraRecord.id))) {
+        list.push(normalizeRecord(extraRecord));
+      }
+
+      return list.sort((a, b) => {
+        if (a.totalMs === b.totalMs) return (a.updatedAt || 0) - (b.updatedAt || 0);
+        return state.sortAscending ? a.totalMs - b.totalMs : b.totalMs - a.totalMs;
+      });
     }
 
     function escapeHtml(str) {
@@ -1515,7 +1863,7 @@
        4. Data Storage & Firebase Realtime Sync
        ========================================================================== */
     function initDataSource() {
-      const savedCloud = JSON.parse(localStorage.getItem(STORAGE_KEYS.CLOUD) || "null");
+      const savedCloud = safeJsonParse(localStorage.getItem(STORAGE_KEYS.CLOUD));
       const activeConfig = savedCloud?.databaseURL ? savedCloud : DEFAULT_FIREBASE_CONFIG;
 
       if (activeConfig?.databaseURL) {
@@ -1548,10 +1896,26 @@
         const db = firebase.database();
         state.dbRef = db.ref("apex_leaderboard/records");
         state.pinRef = db.ref("apex_leaderboard/admin_pin");
+        state.tiersRef = db.ref("apex_leaderboard/reward_tiers");
 
         db.ref(".info/connected").on("value", (snap) => {
           updateSyncStatusUI(snap.val() === true);
         });
+
+        // 클라우드 저장소의 기록 구간별 상품 기준 실시간 동기화
+        state.tiersRef.on(
+          "value",
+          (snapshot) => {
+            const cloudTiers = snapshot.val();
+            if (cloudTiers && typeof cloudTiers === "object") {
+              state.rewardTiers = normalizeRewardTiers(cloudTiers);
+              localStorage.setItem(STORAGE_KEYS.TIERS, JSON.stringify(state.rewardTiers));
+            } else {
+              state.tiersRef.set(state.rewardTiers).catch(() => {});
+            }
+          },
+          (error) => console.error("구간 상품 동기화 오류:", error)
+        );
 
         // 클라우드 저장소의 관리자 Password 실시간 동기화
         state.pinRef.on(
@@ -1595,11 +1959,13 @@
     function loadLocalDemoData() {
       state.dbRef = null;
       state.pinRef = null;
+      state.tiersRef = null;
+      state.rewardTiers = normalizeRewardTiers(safeJsonParse(localStorage.getItem(STORAGE_KEYS.TIERS)));
       updateSyncStatusUI(false);
 
-      const saved = localStorage.getItem(STORAGE_KEYS.RECORDS);
-      if (saved) {
-        state.records = JSON.parse(saved).filter((item) => item && item.entryType !== "team");
+      const saved = safeJsonParse(localStorage.getItem(STORAGE_KEYS.RECORDS));
+      if (Array.isArray(saved)) {
+        state.records = saved.filter((item) => item && item.entryType !== "team");
       } else {
         const now = Date.now();
         state.records = [
@@ -1619,7 +1985,7 @@
     }
 
     /* ==========================================================================
-       5. UI Rendering & Scroll Mode Control
+       5. UI Rendering & Scroll Ticker
        ========================================================================== */
     function updateSyncStatusUI(online) {
       dom.syncStatusBtn.classList.toggle("online", online);
@@ -1628,6 +1994,11 @@
 
     function updateSortButtonUI() {
       dom.sortOrderBtn.textContent = state.sortAscending ? "기준: 최단 시간순 ↑" : "기준: 최장 시간순 ↓";
+    }
+
+    function resetTickerOffset() {
+      state.ticker.offset = 0;
+      dom.scrollTrack.style.transform = "translate3d(0, 0, 0)";
     }
 
     function setScrollMode(isAuto) {
@@ -1663,11 +2034,6 @@
       }
 
       renderBoard();
-    }
-
-    function resetTickerOffset() {
-      state.ticker.offset = 0;
-      dom.scrollTrack.style.transform = "translate3d(0, 0, 0)";
     }
 
     function startTickerLoop() {
@@ -1718,7 +2084,7 @@
     function createRankRowHtml(item, now) {
       const topClass = item.rank <= 3 ? `top-${item.rank}` : "";
       const rankIcon = item.rank === 1 ? "👑" : item.rank === 2 ? "🥈" : item.rank === 3 ? "🥉" : item.rank;
-      const isRecent = item.updatedAt && now - item.updatedAt < 60000;
+      const isRecent = item.updatedAt && (now - item.updatedAt < RECENT_HIGHLIGHT_MS);
 
       return `
         <div class="rank-row ${topClass} ${state.isAdminMode ? "" : "viewer-only"}">
@@ -1748,14 +2114,7 @@
 
     function renderBoard() {
       const query = dom.searchInput.value.trim().toLowerCase();
-
-      const sorted = [...state.records]
-        .filter((item) => item && item.entryType !== "team")
-        .map(normalizeRecord)
-        .sort((a, b) => {
-          if (a.totalMs === b.totalMs) return (a.updatedAt || 0) - (b.updatedAt || 0);
-          return state.sortAscending ? a.totalMs - b.totalMs : b.totalMs - a.totalMs;
-        });
+      const sorted = getSortedRecords();
 
       dom.totalCount.textContent = sorted.length;
       dom.topRecord.textContent = sorted.length > 0 ? formatTime(sorted[0].totalMs) : "--:--.---";
@@ -1776,7 +2135,11 @@
         dom.pinnedTopList.innerHTML = `
           <div class="empty-state">
             <p>${query ? "검색 결과와 일치하는 참가자가 없습니다." : "아직 등록된 개인 기록이 없습니다."}</p>
-            <span>${state.isAdminMode ? "상단 입력 폼에서 닉네임과 시간 기록을 등록해보세요. (익명 참여 시 상품 수령 불가)" : "관리자 모드에서 기록을 입력하면 이곳에 실시간으로 표시됩니다."}</span>
+            <span>${
+              state.isAdminMode
+                ? "상단 입력 폼에서 닉네임과 시간 기록을 등록해보세요. (익명 참여 시 상품 수령 불가)"
+                : "관리자 모드에서 기록을 입력하면 이곳에 실시간으로 표시됩니다."
+            }</span>
           </div>
         `;
         dom.rankListPrimary.innerHTML = "";
@@ -1806,19 +2169,19 @@
     }
 
     /* ==========================================================================
-       6. Modals & User Actions
+       6. Modals & Notifications
        ========================================================================== */
     function openModal(id) {
-      document.getElementById(id)?.classList.add("open");
+      $(id)?.classList.add("open");
     }
 
     function closeModal(id) {
-      document.getElementById(id)?.classList.remove("open");
+      $(id)?.classList.remove("open");
     }
 
     function openConfirmModal(title, desc, onConfirm) {
-      document.getElementById("confirmTitle").textContent = title;
-      document.getElementById("confirmDesc").textContent = desc;
+      $("confirmTitle").textContent = title;
+      $("confirmDesc").textContent = desc;
       state.pendingConfirmAction = onConfirm;
       openModal("confirmModal");
     }
@@ -1826,14 +2189,15 @@
     function openPinModal(mode) {
       state.pinActionMode = mode;
       const isVerify = mode === "verify";
-      document.getElementById("pinModalTitle").textContent = isVerify
+
+      $("pinModalTitle").textContent = isVerify
         ? "관리자 Password 인증"
         : "새 관리자 Password 설정";
-      document.getElementById("pinModalDesc").innerHTML = isVerify
+      $("pinModalDesc").innerHTML = isVerify
         ? "관리자 모드에 들어가려면 클라우드 저장소에 저장된 Password를 입력하세요. (초기 기본값: <strong>1234</strong>)"
         : "클라우드 저장소에 영구 저장할 새로운 Password(4자리 이상)를 입력하세요.";
 
-      const pinInput = document.getElementById("pinInput");
+      const pinInput = $("pinInput");
       pinInput.value = "";
       openModal("pinModal");
       setTimeout(() => pinInput.focus(), 100);
@@ -1848,15 +2212,32 @@
       const secs = Math.floor((target.totalMs % 60000) / 1000);
       const ms = target.totalMs % 1000;
 
-      document.getElementById("editId").value = target.id;
-      document.getElementById("editNickname").value = target.nickname;
-      document.getElementById("editStudentId").value = target.studentId;
-      document.getElementById("editRealName").value = target.realName;
-      document.getElementById("editMin").value = mins;
-      document.getElementById("editSec").value = secs;
-      document.getElementById("editMs").value = String(ms).padStart(3, "0");
+      $("editId").value = target.id;
+      $("editNickname").value = target.nickname;
+      $("editStudentId").value = target.studentId;
+      $("editRealName").value = target.realName;
+      $("editMin").value = mins;
+      $("editSec").value = secs;
+      $("editMs").value = String(ms).padStart(3, "0");
 
       openModal("editModal");
+    }
+
+    function openTierModal() {
+      const { gold, silver, bronze } = state.rewardTiers;
+      const goldTotalSec = Math.floor(gold.maxMs / 1000);
+      const silverTotalSec = Math.floor(silver.maxMs / 1000);
+
+      $("goldMin").value = Math.floor(goldTotalSec / 60);
+      $("goldSec").value = String(goldTotalSec % 60).padStart(2, "0");
+      $("goldPrize").value = gold.prize;
+
+      $("silverMin").value = Math.floor(silverTotalSec / 60);
+      $("silverSec").value = String(silverTotalSec % 60).padStart(2, "0");
+      $("silverPrize").value = silver.prize;
+
+      $("bronzePrize").value = bronze.prize;
+      openModal("tierModal");
     }
 
     function deleteRecordById(id) {
@@ -1871,14 +2252,14 @@
         `'${label}' 기록을 삭제하시겠습니까?`,
         () => {
           if (state.dbRef) {
-            state.dbRef.child(String(target.id)).remove()
+            state.dbRef.child(target.id).remove()
               .then(() => showToast(`🗑️ '${label}' 기록이 삭제되었습니다.`))
               .catch((err) => {
                 console.error("기록 삭제 오류:", err);
                 showToast("❌ 삭제 권한 오류: Firebase 규칙(.write: true)을 확인하세요.");
               });
           } else {
-            state.records = state.records.filter((r) => String(r.id) !== String(target.id));
+            state.records = state.records.filter((r) => String(r.id) !== target.id);
             saveLocalRecords();
             renderBoard();
             showToast(`🗑️ '${label}' 기록이 삭제되었습니다.`);
@@ -1887,47 +2268,36 @@
       );
     }
 
-    function showRankResultModal(newItem, savedId = null) {
-      // 방금 등록된 항목을 포함한 전체 개인 기록 정렬 후 현재 순위 계산
-      const candidateList = [...state.records]
-        .filter((item) => item && item.entryType !== "team")
-        .map(normalizeRecord);
-
+    function notifyRegisteredRank(newItem, savedId = null) {
       const targetId = savedId ? String(savedId) : "__temp_new__";
-      const existsInState = savedId && candidateList.some((r) => String(r.id) === targetId);
-
-      if (!existsInState) {
-        candidateList.push(normalizeRecord({ id: targetId, ...newItem }));
-      }
-
-      candidateList.sort((a, b) => {
-        if (a.totalMs === b.totalMs) return (a.updatedAt || 0) - (b.updatedAt || 0);
-        return state.sortAscending ? a.totalMs - b.totalMs : b.totalMs - a.totalMs;
-      });
-
-      const foundIdx = candidateList.findIndex((r) => String(r.id) === targetId);
-      const currentRank = foundIdx !== -1 ? foundIdx + 1 : 1;
-      const totalPlayers = candidateList.length;
+      const sorted = getSortedRecords({ id: targetId, ...newItem });
+      const foundIdx = sorted.findIndex((r) => r.id === targetId);
+      const rank = foundIdx !== -1 ? foundIdx + 1 : 1;
+      const total = sorted.length;
 
       const subInfo = [newItem.studentId, newItem.realName].filter(Boolean).join(" ");
-      const displayLabel = subInfo ? `${newItem.nickname} (${subInfo})` : newItem.nickname;
+      const player = subInfo ? `${newItem.nickname} (${subInfo})` : newItem.nickname;
+      const tier = evaluateRewardTier(newItem.totalMs);
 
       showRankToast({
-        rank: currentRank,
-        total: totalPlayers,
-        player: displayLabel,
-        timeText: formatTime(newItem.totalMs)
+        rank,
+        total,
+        player,
+        timeText: formatTime(newItem.totalMs),
+        tier,
+        isAnonymous: !subInfo
       });
     }
 
-    let rankToastTimer = null;
-    function showRankToast({ rank, total, player, timeText }) {
-      const toastEl = document.getElementById("rankToast");
-      const numEl = document.getElementById("rankToastNumber");
-      const tagEl = document.getElementById("rankToastTag");
-      const titleEl = document.getElementById("rankToastTitle");
+    function showRankToast({ rank, total, player, timeText, tier, isAnonymous }) {
+      const toastEl = dom.rankToast;
+      const numEl = $("rankToastNumber");
+      const tagEl = $("rankToastTag");
+      const titleEl = $("rankToastTitle");
+      const rewardEl = $("rankToastReward");
 
       toastEl.className = "rank-toast";
+
       if (rank === 1) {
         toastEl.classList.add("top-1");
         numEl.textContent = "👑 1위";
@@ -1946,49 +2316,252 @@
       } else {
         numEl.textContent = `${rank}위`;
         tagEl.textContent = "RANK";
-        titleEl.textContent = "✅ 기록 등록 완료";
+        titleEl.textContent = `🎉 기록 등록 · 현재 ${rank}위`;
       }
 
-      document.getElementById("rankToastPlayer").textContent = player;
-      document.getElementById("rankToastTime").textContent = timeText;
-      document.getElementById("rankToastTotal").textContent = `전체 ${total}명 중 ${rank}위`;
+      const rawPercent = total > 0 ? (rank / total) * 100 : 100;
+      const topPercent = rawPercent < 1
+        ? Math.max(0.1, Number(rawPercent.toFixed(1)))
+        : Math.round(rawPercent);
+
+      $("rankToastPlayer").textContent = player;
+      $("rankToastTime").textContent = timeText;
+      $("rankToastTotal").textContent = `${total}명 중 ${rank}등(상위 ${topPercent}%)`;
+
+      const safeTier = tier || evaluateRewardTier(0);
+      const top3Hint = rank <= 3 && !isAnonymous ? " · 🔋 TOP 3 보조배터리권!" : "";
+      rewardEl.className = `rank-toast-reward tier-${safeTier.key}`;
+      rewardEl.textContent = `🎁 ${safeTier.label} 상품: ${safeTier.prize}${top3Hint}`;
 
       toastEl.classList.add("show");
-      clearTimeout(rankToastTimer);
-      rankToastTimer = setTimeout(() => {
+      clearTimeout(state.timers.rankToast);
+      state.timers.rankToast = setTimeout(() => {
         toastEl.classList.remove("show");
-      }, 4500);
+      }, 5500);
     }
 
-    let toastTimer = null;
     function showToast(msg) {
       dom.toast.textContent = msg;
       dom.toast.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => dom.toast.classList.remove("show"), 3000);
+      clearTimeout(state.timers.toast);
+      state.timers.toast = setTimeout(() => dom.toast.classList.remove("show"), 3000);
     }
 
     /* ==========================================================================
-       7. Event Listeners (PC Tab 키 이동 & 스크롤 모드 포함)
+       7. Form Handlers & Event Bindings
        ========================================================================== */
+    function handleRecordSubmit(e) {
+      e.preventDefault();
+      const nickname = $("nicknameInput").value.trim();
+      const studentId = $("studentIdInput").value.trim();
+      const realName = $("realNameInput").value.trim();
+      const totalMs = parseTimeInputs("minInput", "secInput", "msInput");
+
+      if (!nickname) return showToast("닉네임을 입력해주세요.");
+      if (totalMs <= 0) return showToast("0초보다 큰 시간 기록을 입력해주세요.");
+
+      const newItem = {
+        entryType: "individual",
+        nickname,
+        studentId,
+        realName,
+        totalMs,
+        updatedAt: Date.now()
+      };
+
+      if (state.dbRef) {
+        const pushedRef = state.dbRef.push();
+        pushedRef.set(newItem)
+          .then(() => notifyRegisteredRank(newItem, pushedRef.key))
+          .catch(() => showToast("저장 중 오류가 발생했습니다. DB 권한 규칙을 확인하세요."));
+      } else {
+        const newId = `rec_${Date.now()}`;
+        state.records.push({ id: newId, ...newItem });
+        saveLocalRecords();
+        renderBoard();
+        notifyRegisteredRank(newItem, newId);
+      }
+
+      e.target.reset();
+      $("nicknameInput").focus();
+    }
+
+    function handleEditSubmit(e) {
+      e.preventDefault();
+      const id = String($("editId").value || "");
+      const nickname = $("editNickname").value.trim();
+      const studentId = $("editStudentId").value.trim();
+      const realName = $("editRealName").value.trim();
+      const totalMs = parseTimeInputs("editMin", "editSec", "editMs");
+
+      if (!id || !nickname || totalMs <= 0) {
+        return showToast("닉네임과 시간 기록을 올바르게 입력해주세요.");
+      }
+
+      const updatedData = {
+        entryType: "individual",
+        nickname,
+        studentId,
+        realName,
+        totalMs,
+        updatedAt: Date.now()
+      };
+
+      if (state.dbRef) {
+        state.dbRef.child(id).update(updatedData)
+          .then(() => showToast("✏️ 기록이 수정되었습니다."))
+          .catch((err) => {
+            console.error("기록 수정 오류:", err);
+            showToast("❌ 수정 권한 오류: Firebase 규칙(.write: true)을 확인하세요.");
+          });
+      } else {
+        const idx = state.records.findIndex((r) => String(r.id) === id);
+        if (idx !== -1) {
+          state.records[idx] = { ...state.records[idx], ...updatedData };
+          saveLocalRecords();
+          renderBoard();
+          showToast("✏️ 기록이 수정되었습니다.");
+        }
+      }
+      closeModal("editModal");
+    }
+
+    async function handlePinSubmit(e) {
+      e.preventDefault();
+      const pinInput = $("pinInput");
+      const entered = pinInput.value.trim();
+
+      if (state.pinActionMode === "verify") {
+        if (state.pinRef) {
+          try {
+            const snap = await state.pinRef.once("value");
+            const latestPin = snap.val();
+            if (latestPin !== null && latestPin !== undefined && String(latestPin).trim() !== "") {
+              state.adminPin = String(latestPin).trim();
+              localStorage.setItem(STORAGE_KEYS.PIN, state.adminPin);
+            }
+          } catch (err) {
+            console.warn("최신 Password 조회 실패, 캐시된 값 사용:", err);
+          }
+        }
+
+        if (entered === state.adminPin) {
+          pinInput.value = "";
+          closeModal("pinModal");
+          setAdminMode(true);
+          showToast("🎛 관리자 모드가 활성화되었습니다.");
+        } else {
+          pinInput.value = "";
+          pinInput.focus();
+          showToast("❌ Password가 일치하지 않습니다.");
+        }
+        return;
+      }
+
+      if (entered.length < 4) {
+        return showToast("Password는 4자리 이상으로 설정해주세요.");
+      }
+
+      if (state.pinRef) {
+        try {
+          await state.pinRef.set(entered);
+          state.adminPin = entered;
+          localStorage.setItem(STORAGE_KEYS.PIN, entered);
+          pinInput.value = "";
+          closeModal("pinModal");
+          showToast("🔒 새 Password가 클라우드 저장소에 저장되었습니다.");
+        } catch (err) {
+          console.error("Password 클라우드 저장 실패:", err);
+          showToast("❌ 저장소 쓰기 권한 오류: Firebase 규칙(.write: true)을 확인해주세요.");
+        }
+      } else {
+        state.adminPin = entered;
+        localStorage.setItem(STORAGE_KEYS.PIN, entered);
+        pinInput.value = "";
+        closeModal("pinModal");
+        showToast("🔒 로컬 모드에 새 Password가 저장되었습니다.");
+      }
+    }
+
+    function handleCloudSubmit(e) {
+      e.preventDefault();
+      const databaseURL = sanitizeFirebaseUrl($("fbDbUrl").value);
+      const apiKey = $("fbApiKey").value.trim();
+
+      if (!databaseURL) return showToast("Firebase Database URL을 입력해주세요.");
+
+      const config = { databaseURL, apiKey };
+      localStorage.setItem(STORAGE_KEYS.CLOUD, JSON.stringify(config));
+      closeModal("cloudModal");
+      connectFirebase(config);
+      showToast("🌐 클라우드 데이터베이스에 연결을 시도합니다.");
+    }
+
+    async function handleTierSubmit(e) {
+      e.preventDefault();
+      const goldMin = Math.max(0, parseInt($("goldMin").value || "0", 10));
+      const goldSec = Math.max(0, parseInt($("goldSec").value || "0", 10));
+      const silverMin = Math.max(0, parseInt($("silverMin").value || "0", 10));
+      const silverSec = Math.max(0, parseInt($("silverSec").value || "0", 10));
+
+      const goldMaxMs = (goldMin * 60 + goldSec) * 1000;
+      const silverMaxMs = (silverMin * 60 + silverSec) * 1000;
+
+      const goldPrize = $("goldPrize").value.trim();
+      const silverPrize = $("silverPrize").value.trim();
+      const bronzePrize = $("bronzePrize").value.trim();
+
+      if (goldMaxMs <= 0) {
+        return showToast("골드 구간 기준 시간은 1초 이상으로 입력해주세요.");
+      }
+      if (silverMaxMs <= goldMaxMs) {
+        return showToast("실버 구간 기준 시간은 골드 구간보다 길게 설정해주세요.");
+      }
+      if (!goldPrize || !silverPrize || !bronzePrize) {
+        return showToast("모든 구간의 상품명을 입력해주세요.");
+      }
+
+      const nextTiers = normalizeRewardTiers({
+        gold: { maxMs: goldMaxMs, prize: goldPrize },
+        silver: { maxMs: silverMaxMs, prize: silverPrize },
+        bronze: { maxMs: null, prize: bronzePrize }
+      });
+
+      state.rewardTiers = nextTiers;
+      localStorage.setItem(STORAGE_KEYS.TIERS, JSON.stringify(nextTiers));
+
+      if (state.tiersRef) {
+        try {
+          await state.tiersRef.set(nextTiers);
+          closeModal("tierModal");
+          showToast("🎁 기록 구간 및 상품 설정이 저장소에 반영되었습니다.");
+        } catch (err) {
+          console.error("구간 설정 클라우드 저장 실패:", err);
+          closeModal("tierModal");
+          showToast("⚠️ 로컬에 저장되었으나 클라우드 저장 권한을 확인해주세요.");
+        }
+      } else {
+        closeModal("tierModal");
+        showToast("🎁 기록 구간 및 상품 설정이 저장되었습니다.");
+      }
+    }
+
     function bindTimeInputKeyboardNavigation() {
       document.querySelectorAll(".time-part").forEach((input) => {
-        // 포커스 시 기존 값 전체 선택하여 바로 덮어쓰기 가능
         input.addEventListener("focus", () => {
           if (input.value) input.select();
         });
 
-        // PC에서 Tab / Shift+Tab 및 ':' / '.' 입력 시 분 -> 초 -> 밀리초 즉시 이동
         input.addEventListener("keydown", (e) => {
           if (e.key === "Tab") {
             const targetId = e.shiftKey ? input.dataset.prev : input.dataset.next;
-            const targetEl = targetId ? document.getElementById(targetId) : null;
+            const targetEl = targetId ? $(targetId) : null;
             if (targetEl) {
               e.preventDefault();
               targetEl.focus();
             }
           } else if (e.key === ":" || e.key === ".") {
-            const nextEl = input.dataset.next ? document.getElementById(input.dataset.next) : null;
+            const nextEl = input.dataset.next ? $(input.dataset.next) : null;
             if (nextEl && nextEl.classList.contains("time-part")) {
               e.preventDefault();
               nextEl.focus();
@@ -2001,15 +2574,24 @@
     function bindEvents() {
       bindTimeInputKeyboardNavigation();
 
-      // 전광판 / 관리자 모드 전환 (관리자 진입 시 매번 Password 요구)
+      // 화면 모드 및 스크롤 방식 전환
       dom.viewerModeBtn.addEventListener("click", () => setAdminMode(false));
       dom.adminModeBtn.addEventListener("click", () => openPinModal("verify"));
-
-      // 자동 흐름 / 수동 스크롤 모드 전환
       dom.autoScrollModeBtn.addEventListener("click", () => setScrollMode(true));
       dom.manualScrollModeBtn.addEventListener("click", () => setScrollMode(false));
 
-      // 보드 내 모든 행의 수정/삭제 이벤트 위임
+      // 폼 제출 핸들러
+      $("recordForm").addEventListener("submit", handleRecordSubmit);
+      $("editForm").addEventListener("submit", handleEditSubmit);
+      $("pinForm").addEventListener("submit", handlePinSubmit);
+      $("cloudForm").addEventListener("submit", handleCloudSubmit);
+      $("tierForm").addEventListener("submit", handleTierSubmit);
+
+      // 관리자 구간·상품 설정 및 CSV 명단 다운로드
+      $("tierConfigBtn").addEventListener("click", openTierModal);
+      $("exportCsvBtn").addEventListener("click", exportRecordsToCsv);
+
+      // 보드 내 수정·삭제 버튼 이벤트 위임
       dom.boardCard.addEventListener("click", (e) => {
         const btn = e.target.closest("button[data-action]");
         if (!btn || !state.isAdminMode) return;
@@ -2022,12 +2604,10 @@
 
       // 모달 닫기 (버튼, 배경 클릭, ESC 키)
       document.addEventListener("click", (e) => {
-        const closeTarget = e.target.closest("[data-close-modal]");
-        if (closeTarget) {
-          closeModal(closeTarget.dataset.closeModal);
-          return;
-        }
-        if (e.target.classList.contains("modal-backdrop")) {
+        const closeBtn = e.target.closest("[data-close-modal]");
+        if (closeBtn) {
+          closeModal(closeBtn.dataset.closeModal);
+        } else if (e.target.classList.contains("modal-backdrop")) {
           e.target.classList.remove("open");
         }
       });
@@ -2038,7 +2618,7 @@
         }
       });
 
-      // 자동 흐름 모드일 때 마우스 오버/터치 시 일시 정지
+      // 자동 흐름 일시 정지 (호버·터치)
       dom.scrollViewport.addEventListener("mouseenter", () => { state.ticker.paused = true; });
       dom.scrollViewport.addEventListener("mouseleave", () => { state.ticker.paused = false; });
       dom.scrollViewport.addEventListener("touchstart", () => { state.ticker.paused = true; }, { passive: true });
@@ -2046,89 +2626,10 @@
         setTimeout(() => { state.ticker.paused = false; }, 1200);
       }, { passive: true });
 
-      // 신규 개인 기록 등록 (학번·이름은 선택 입력)
-      document.getElementById("recordForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const nickname = document.getElementById("nicknameInput").value.trim();
-        const studentId = document.getElementById("studentIdInput").value.trim();
-        const realName = document.getElementById("realNameInput").value.trim();
-        const totalMs = parseTimeInputs("minInput", "secInput", "msInput");
-
-        if (!nickname) return showToast("닉네임을 입력해주세요.");
-        if (totalMs <= 0) return showToast("0초보다 큰 시간 기록을 입력해주세요.");
-
-        const newItem = {
-          entryType: "individual",
-          nickname,
-          studentId,
-          realName,
-          totalMs,
-          updatedAt: Date.now()
-        };
-
-        if (state.dbRef) {
-          const pushedRef = state.dbRef.push();
-          pushedRef.set(newItem)
-            .then(() => {
-              showRankResultModal(newItem, pushedRef.key);
-            })
-            .catch(() => showToast("저장 중 오류가 발생했습니다. DB 권한 규칙을 확인하세요."));
-        } else {
-          const newId = `rec_${Date.now()}`;
-          state.records.push({ id: newId, ...newItem });
-          saveLocalRecords();
-          renderBoard();
-          showRankResultModal(newItem, newId);
-        }
-
-        e.target.reset();
-        document.getElementById("nicknameInput").focus();
-      });
-
-      document.getElementById("rankToastCloseBtn").addEventListener("click", () => {
-        clearTimeout(rankToastTimer);
-        document.getElementById("rankToast").classList.remove("show");
-      });
-
-      // 기록 수정 저장 (학번·이름은 선택 입력)
-      document.getElementById("editForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const id = String(document.getElementById("editId").value || "");
-        const nickname = document.getElementById("editNickname").value.trim();
-        const studentId = document.getElementById("editStudentId").value.trim();
-        const realName = document.getElementById("editRealName").value.trim();
-        const totalMs = parseTimeInputs("editMin", "editSec", "editMs");
-
-        if (!id || !nickname || totalMs <= 0) {
-          return showToast("닉네임과 시간 기록을 올바르게 입력해주세요.");
-        }
-
-        const updatedData = {
-          entryType: "individual",
-          nickname,
-          studentId,
-          realName,
-          totalMs,
-          updatedAt: Date.now()
-        };
-
-        if (state.dbRef) {
-          state.dbRef.child(id).update(updatedData)
-            .then(() => showToast("✏️ 기록이 수정되었습니다."))
-            .catch((err) => {
-              console.error("기록 수정 오류:", err);
-              showToast("❌ 수정 권한 오류: Firebase 규칙(.write: true)을 확인하세요.");
-            });
-        } else {
-          const idx = state.records.findIndex((r) => String(r.id) === id);
-          if (idx !== -1) {
-            state.records[idx] = { ...state.records[idx], ...updatedData };
-            saveLocalRecords();
-            renderBoard();
-            showToast("✏️ 기록이 수정되었습니다.");
-          }
-        }
-        closeModal("editModal");
+      // 좌측 하단 순위 알림 닫기
+      $("rankToastCloseBtn").addEventListener("click", () => {
+        clearTimeout(state.timers.rankToast);
+        dom.rankToast.classList.remove("show");
       });
 
       // 정렬 기준 전환
@@ -2139,67 +2640,9 @@
         renderBoard();
       });
 
-      // Password 변경 및 인증 처리
-      document.getElementById("changePinBtn").addEventListener("click", () => openPinModal("change"));
-
-      document.getElementById("pinForm").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const pinInput = document.getElementById("pinInput");
-        const entered = pinInput.value.trim();
-
-        if (state.pinActionMode === "verify") {
-          if (state.pinRef) {
-            try {
-              const snap = await state.pinRef.once("value");
-              const latestPin = snap.val();
-              if (latestPin !== null && latestPin !== undefined && String(latestPin).trim() !== "") {
-                state.adminPin = String(latestPin).trim();
-                localStorage.setItem(STORAGE_KEYS.PIN, state.adminPin);
-              }
-            } catch (err) {
-              console.warn("최신 Password 조회 실패, 캐시된 값 사용:", err);
-            }
-          }
-
-          if (entered === state.adminPin) {
-            pinInput.value = "";
-            closeModal("pinModal");
-            setAdminMode(true);
-            showToast("🎛 관리자 모드가 활성화되었습니다.");
-          } else {
-            pinInput.value = "";
-            pinInput.focus();
-            showToast("❌ Password가 일치하지 않습니다.");
-          }
-        } else {
-          if (entered.length < 4) {
-            return showToast("Password는 4자리 이상으로 설정해주세요.");
-          }
-
-          if (state.pinRef) {
-            try {
-              await state.pinRef.set(entered);
-              state.adminPin = entered;
-              localStorage.setItem(STORAGE_KEYS.PIN, entered);
-              pinInput.value = "";
-              closeModal("pinModal");
-              showToast("🔒 새 Password가 클라우드 저장소에 저장되었습니다.");
-            } catch (err) {
-              console.error("Password 클라우드 저장 실패:", err);
-              showToast("❌ 저장소 쓰기 권한 오류: Firebase 규칙(.write: true)을 확인해주세요.");
-            }
-          } else {
-            state.adminPin = entered;
-            localStorage.setItem(STORAGE_KEYS.PIN, entered);
-            pinInput.value = "";
-            closeModal("pinModal");
-            showToast("🔒 로컬 모드에 새 Password가 저장되었습니다.");
-          }
-        }
-      });
-
-      // 전체 기록 초기화
-      document.getElementById("clearAllBtn").addEventListener("click", () => {
+      // Password 변경 및 전체 초기화
+      $("changePinBtn").addEventListener("click", () => openPinModal("change"));
+      $("clearAllBtn").addEventListener("click", () => {
         openConfirmModal(
           "전체 기록 초기화",
           "등록된 모든 순위 데이터가 영구 삭제됩니다. 계속하시겠습니까?",
@@ -2216,31 +2659,15 @@
         );
       });
 
-      // 클라우드 DB 설정 모달
+      // 클라우드 DB 설정 모달 열기·해제
       dom.syncStatusBtn.addEventListener("click", () => {
-        const savedCloud = JSON.parse(localStorage.getItem(STORAGE_KEYS.CLOUD) || "null");
-        document.getElementById("fbDbUrl").value = sanitizeFirebaseUrl(
-          savedCloud?.databaseURL || DEFAULT_FIREBASE_CONFIG.databaseURL || ""
-        );
-        document.getElementById("fbApiKey").value = savedCloud?.apiKey || DEFAULT_FIREBASE_CONFIG.apiKey || "";
+        const savedCloud = safeJsonParse(localStorage.getItem(STORAGE_KEYS.CLOUD));
+        $("fbDbUrl").value = sanitizeFirebaseUrl(savedCloud?.databaseURL || DEFAULT_FIREBASE_CONFIG.databaseURL || "");
+        $("fbApiKey").value = savedCloud?.apiKey || DEFAULT_FIREBASE_CONFIG.apiKey || "";
         openModal("cloudModal");
       });
 
-      document.getElementById("cloudForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const databaseURL = sanitizeFirebaseUrl(document.getElementById("fbDbUrl").value);
-        const apiKey = document.getElementById("fbApiKey").value.trim();
-
-        if (!databaseURL) return showToast("Firebase Database URL을 입력해주세요.");
-
-        const config = { databaseURL, apiKey };
-        localStorage.setItem(STORAGE_KEYS.CLOUD, JSON.stringify(config));
-        closeModal("cloudModal");
-        connectFirebase(config);
-        showToast("🌐 클라우드 데이터베이스에 연결을 시도합니다.");
-      });
-
-      document.getElementById("disconnectCloudBtn").addEventListener("click", () => {
+      $("disconnectCloudBtn").addEventListener("click", () => {
         localStorage.removeItem(STORAGE_KEYS.CLOUD);
         closeModal("cloudModal");
         loadLocalDemoData();
@@ -2253,7 +2680,7 @@
         renderBoard();
       });
 
-      document.getElementById("confirmYesBtn").addEventListener("click", () => {
+      $("confirmYesBtn").addEventListener("click", () => {
         if (typeof state.pendingConfirmAction === "function") {
           state.pendingConfirmAction();
         }
